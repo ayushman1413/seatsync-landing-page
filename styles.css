@@ -179,6 +179,57 @@ html, body { -webkit-font-smoothing: antialiased; }
 }
 @media (max-width: 640px) { .gframe { width: 240px; } }
 
+/* ---------- Gallery page: numbered grid card ---------- */
+.gcard {
+  position: relative;
+  display: block;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  cursor: zoom-in;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.gcard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+  border-color: #e0e7ff;
+}
+.gcard img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  background: #f1f5f9;
+}
+.gcard-num {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 2;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.45rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--violet));
+  border-radius: 0.6rem;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+.gcard-cap {
+  display: block;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
 /* ---------- Tech pill ---------- */
 .pill {
   font-size: 0.8rem;

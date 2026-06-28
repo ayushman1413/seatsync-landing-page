@@ -15,7 +15,10 @@
       "Bash(bash \"/private/tmp/claude-501/-Users-ayushman-Desktop-seat-sync-landing-page/340328a0-74bf-42c9-8bbd-a2f07547a0c2/scratchpad/convert.sh\")",
       "Bash(node --check app.js)",
       "Bash(cd /Users/ayushman/Desktop/seat-sync/landing-page *)",
-      "Read(//Users/ayushman/Desktop/**)"
+      "Read(//Users/ayushman/Desktop/**)",
+      "Bash(node --check gallery.js)",
+      "Bash(read r *)",
+      "Bash([ -f \"assets/screens/$r.webp\" ])"
     ],
     "additionalDirectories": [
       "/Users/ayushman/Desktop/seat-sync/landing-page/assets/screens"
