@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>SeatSync — Smart Exam Seat Allotment System</title>
+  <meta name="description" content="SeatSync is a production exam seat allotment platform for colleges — AI-powered student parsing, anti-cheating seat allocation, datesheets, attendance, email delivery and live student seat lookup. Built with React, Node, MongoDB & Gemini AI." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SeatSync — Smart Exam Seat Allotment System" />
+  <meta property="og:description" content="Anti-cheating exam seating, AI PDF parsing, datesheets, attendance & email — deployed and used at SAITM." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://seatsync.live" />
+  <meta property="og:image" content="assets/screens/p11.webp" />
+
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN configured to match the SeatSync app design tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5',
+            'primary-light': '#6366F1',
+            'primary-dark': '#3730A3',
+            accent: '#06B6D4',
+            background: '#F8FAFC',
+            foreground: '#0F172A',
+            sidebar: '#0F172A',
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06)',
+            'card-hover': '0 12px 32px rgba(15,23,42,0.14), 0 4px 10px rgba(15,23,42,0.08)',
+            glow: '0 0 40px rgba(79,70,229,0.35)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-background text-foreground font-sans antialiased selection:bg-primary/20 overflow-x-hidden">
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <img src="assets/logo.png" alt="SeatSync" class="w-9 h-9 rounded-xl shadow-sm" />
+          <span class="font-extrabold text-lg tracking-tight nav-brand">SeatSync</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium nav-links">
+          <a href="#features" class="hover:text-primary transition-colors">Features</a>
+          <a href="#workflow" class="hover:text-primary transition-colors">How it works</a>
+          <a href="#gallery" class="hover:text-primary transition-colors">Screenshots</a>
+          <a href="#tech" class="hover:text-primary transition-colors">Tech</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-3">
+          <button type="button" data-modal="admin"
+             class="text-sm font-semibold px-4 py-2 rounded-xl border nav-outline transition-all">Admin Portal</button>
+          <button type="button" data-modal="demo"
+             class="text-sm font-semibold px-4 py-2 rounded-xl bg-primary text-white hover:bg-primary-dark transition-all shadow-sm">Live Demo →</button>
+        </div>
+
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg nav-menu-btn" aria-label="Menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-slate-100 shadow-card">
+      <div class="px-4 py-4 flex flex-col gap-1 text-sm font-medium">
+        <a href="#features" class="mob-link">Features</a>
+        <a href="#workflow" class="mob-link">How it works</a>
+        <a href="#gallery" class="mob-link">Screenshots</a>
+        <a href="#tech" class="mob-link">Tech</a>
+        <div class="grid grid-cols-2 gap-2 pt-3">
+          <button type="button" data-modal="admin" class="text-center font-semibold px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700">Admin</button>
+          <button type="button" data-modal="demo" class="text-center font-semibold px-4 py-2.5 rounded-xl bg-primary text-white">Live Demo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative overflow-hidden hero-bg pt-28 pb-20 sm:pt-36 sm:pb-28">
+    <div class="hero-glow"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center relative">
+      <!-- copy -->
+      <div class="reveal text-center lg:text-left min-w-0">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/90 text-xs font-semibold backdrop-blur">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Live &amp; in production at SAITM
+        </span>
+        <h1 class="mt-5 text-[2rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.07]">
+          Exam seating,<br/>
+          <span class="hero-grad-text">solved end-to-end.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-indigo-100/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          SeatSync turns a messy PDF of student lists into anti-cheating seat plans, datesheets, attendance and emailed seat tickets — in minutes. AI parses the data, the algorithm seats every student, and the whole exam cell runs from one dashboard.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+          <button type="button" data-modal="demo"
+             class="px-6 py-3.5 rounded-xl bg-white text-primary font-bold hover:shadow-glow hover:-translate-y-0.5 transition-all">
+             Try the live student app →
+          </button>
+          <a href="#features"
+             class="px-6 py-3.5 rounded-xl bg-white/10 text-white font-semibold border border-white/25 hover:bg-white/20 transition-all backdrop-blur">
+             Explore features
+          </a>
+        </div>
+        <!-- mini stats -->
+        <div class="mt-10 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+          <div><div class="text-2xl sm:text-3xl font-extrabold text-white" data-count="642">0</div><div class="text-xs text-indigo-200 mt-0.5">Students seated</div></div>
+          <div><div class="text-2xl sm:text-3xl font-extrabold text-white" data-count="9">0</div><div class="text-xs text-indigo-200 mt-0.5">Classrooms</div></div>
+          <div><div class="text-2xl sm:text-3xl font-extrabold text-white" data-count="4">0</div><div class="text-xs text-indigo-200 mt-0.5">Anti-cheat modes</div></div>
+        </div>
+      </div>
+
+      <!-- hero image -->
+      <div class="reveal relative min-w-0">
+        <div class="absolute -inset-4 bg-white/10 rounded-3xl blur-2xl"></div>
+        <img src="assets/screens/p11.webp" alt="SeatSync live seating layout with drag-and-drop"
+             class="relative rounded-2xl shadow-2xl ring-1 ring-white/20 w-full" loading="eager" />
+        <div class="absolute -bottom-5 -left-3 sm:-left-6 bg-white rounded-xl shadow-card-hover px-4 py-3 hidden sm:flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-100 grid place-items-center text-emerald-600 font-bold">✓</div>
+          <div><div class="text-sm font-bold leading-none">0 conflicts</div><div class="text-xs text-slate-500 mt-1">56% room utilization</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST / WHAT IT DOES STRIP ============ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+    <div class="bg-white rounded-2xl shadow-card-hover border border-slate-100 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-slate-100 overflow-hidden reveal">
+      <div class="p-6 text-center"><div class="text-3xl font-extrabold text-primary">AI</div><div class="text-sm text-slate-500 mt-1">Gemini PDF parsing</div></div>
+      <div class="p-6 text-center"><div class="text-3xl font-extrabold text-primary">1-click</div><div class="text-sm text-slate-500 mt-1">PDF / Excel exports</div></div>
+      <div class="p-6 text-center"><div class="text-3xl font-extrabold text-primary">Live</div><div class="text-sm text-slate-500 mt-1">Student seat lookup</div></div>
+      <div class="p-6 text-center"><div class="text-3xl font-extrabold text-primary">Email</div><div class="text-sm text-slate-500 mt-1">Auto seat tickets</div></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES GRID ============ -->
+  <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-sm font-bold text-primary uppercase tracking-wider">Everything the exam cell needs</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">One platform, the whole exam workflow</h2>
+      <p class="mt-4 text-slate-500">From importing students to emailing seat numbers — every step lives in a single, fast admin portal.</p>
+    </div>
+
+    <div id="featureGrid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ============ DEEP DIVE ALTERNATING SECTIONS ============ -->
+  <section class="bg-white border-y border-slate-100">
+    <div id="deepDive" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 flex flex-col gap-24"></div>
+  </section>
+
+  <!-- ============ WORKFLOW ============ -->
+  <section id="workflow" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-sm font-bold text-primary uppercase tracking-wider">How it works</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">From PDF to seat ticket in four steps</h2>
+    </div>
+    <div id="steps" class="mt-14 grid md:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="bg-sidebar text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-sm font-bold text-primary-light uppercase tracking-wider">Screenshots</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">See every screen</h2>
+        <p class="mt-4 text-slate-300">Real screens from the deployed app. Click any image to zoom.</p>
+      </div>
+      <div id="galleryMarquee" class="mt-14 flex flex-col gap-5"></div>
+      <p class="text-center text-slate-400 text-xs mt-7">Hover to pause · click any screen to zoom in</p>
+    </div>
+  </section>
+
+  <!-- ============ TECH STACK ============ -->
+  <section id="tech" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-sm font-bold text-primary uppercase tracking-wider">Under the hood</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Built like a real product</h2>
+      <p class="mt-4 text-slate-500">A full-stack MERN application with AI parsing, JWT auth, role-based access, PWA support and PDF/Excel generation.</p>
+    </div>
+    <div class="mt-14 grid lg:grid-cols-2 gap-6 reveal">
+      <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-7">
+        <h3 class="font-bold text-lg flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Frontend</h3>
+        <div id="techFront" class="mt-5 flex flex-wrap gap-2"></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-7">
+        <h3 class="font-bold text-lg flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span>Backend &amp; AI</h3>
+        <div id="techBack" class="mt-5 flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="relative overflow-hidden rounded-3xl hero-bg px-6 py-16 sm:px-16 sm:py-20 text-center reveal">
+      <div class="hero-glow"></div>
+      <h2 class="relative text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Ready to see SeatSync in action?</h2>
+      <p class="relative mt-4 text-indigo-100 max-w-xl mx-auto">Open the live student app and search the demo roll number to see real seating in action.</p>
+      <div class="relative mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <button type="button" data-modal="demo" class="px-6 py-3.5 rounded-xl bg-white text-primary font-bold hover:shadow-glow hover:-translate-y-0.5 transition-all">Open live demo</button>
+        <button type="button" data-modal="admin" class="px-6 py-3.5 rounded-xl bg-white/10 text-white font-semibold border border-white/25 hover:bg-white/20 transition-all backdrop-blur">Admin portal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-sidebar text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/logo.png" alt="SeatSync" class="w-8 h-8 rounded-lg" />
+        <div>
+          <div class="font-bold text-white">SeatSync</div>
+          <div class="text-xs">Smart Exam Seating System</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-sm">
+        <button type="button" data-modal="demo" class="hover:text-white transition-colors">Student app</button>
+        <button type="button" data-modal="admin" class="hover:text-white transition-colors">Admin portal</button>
+        <a href="#top" class="hover:text-white transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+    <div class="border-t border-white/5 py-5 text-center text-xs">© <span id="yr"></span> SeatSync · Designed &amp; built by Ayushman</div>
+  </footer>
+
+  <!-- ============ ADMIN PRIVACY MODAL ============ -->
+  <div id="adminModal" class="modal fixed inset-0 z-[110] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="modal-card bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 text-center">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-red-50 grid place-items-center text-red-500">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="18" height="11" rx="2"/><path d="M8 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h3 class="mt-5 text-xl font-extrabold">Admin panel is private</h3>
+      <p class="mt-3 text-sm text-slate-500 leading-relaxed">
+        For security and student-data privacy, the admin portal isn't accessible from this site.
+        Access is restricted to authorized exam-cell staff only.
+      </p>
+      <button type="button" data-close class="mt-6 w-full px-5 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition">Got it</button>
+    </div>
+  </div>
+
+  <!-- ============ DEMO MODAL ============ -->
+  <div id="demoModal" class="modal fixed inset-0 z-[110] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="modal-card bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 text-center">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-indigo-50 grid place-items-center text-primary">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      </div>
+      <h3 class="mt-5 text-xl font-extrabold">Try the live demo</h3>
+      <p class="mt-3 text-sm text-slate-500 leading-relaxed">
+        You're about to open the live student app. Use this demo roll number to look up a real seat allocation:
+      </p>
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <code id="demoRoll" class="text-2xl font-extrabold tracking-[0.15em] text-primary bg-indigo-50 px-5 py-2.5 rounded-xl border border-indigo-100">249203</code>
+        <button id="copyRoll" type="button" title="Copy" class="w-11 h-11 grid place-items-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 transition">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M4 12V4a2 2 0 0 1 2-2h8"/></svg>
+        </button>
+      </div>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <button type="button" data-close class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">Cancel</button>
+        <a id="demoGo" href="https://seatsync.live" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition text-center">Continue →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4">
+    <button id="lbClose" class="absolute top-5 right-5 text-white/80 hover:text-white" aria-label="Close">
+      <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l18 18M25 7L7 25" stroke-linecap="round"/></svg>
+    </button>
+    <button id="lbPrev" class="absolute left-3 sm:left-8 text-white/70 hover:text-white" aria-label="Previous">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 10L14 20l10 10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="lbNext" class="absolute right-3 sm:right-8 text-white/70 hover:text-white" aria-label="Next">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 10l10 10-10 10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <figure class="max-w-6xl w-full">
+      <img id="lbImg" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl shadow-2xl" />
+      <figcaption id="lbCap" class="text-center text-slate-300 text-sm mt-4"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
