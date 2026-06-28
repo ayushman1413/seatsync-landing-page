@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --no-install puppeteer --version)",
+      "Bash(npx --no-install playwright --version)",
+      "Read(//Applications/Google Chrome.app/Contents/MacOS/**)",
+      "Bash(cwebp -version)",
+      "Bash(sips --help)",
+      "Bash(sips -g format assets/screens/p11.webp)",
+      "Bash(cp p10.webp __t.webp)",
+      "Bash(sips -s format webp __t.webp --out __t_out.webp)",
+      "Bash(cp /Users/ayushman/Desktop/seat-sync/landing-page/assets/screens/p10.webp t.webp)",
+      "Bash(sips -s format webp t.webp --out out.webp)",
+      "Bash(chmod +x /Users/ayushman/Desktop/seat-sync/landing-page/scripts/convert-screens.sh)",
+      "Bash(bash \"/private/tmp/claude-501/-Users-ayushman-Desktop-seat-sync-landing-page/340328a0-74bf-42c9-8bbd-a2f07547a0c2/scratchpad/convert.sh\")",
+      "Bash(node --check app.js)",
+      "Bash(cd /Users/ayushman/Desktop/seat-sync/landing-page *)",
+      "Read(//Users/ayushman/Desktop/**)"
+    ],
+    "additionalDirectories": [
+      "/Users/ayushman/Desktop/seat-sync/landing-page/assets/screens"
+    ]
+  }
+}
